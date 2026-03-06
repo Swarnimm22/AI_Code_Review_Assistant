@@ -2,6 +2,9 @@
 
 An end-to-end GenAI system that fine-tunes a large language model to automatically review Python code — deployed as a production-ready API.
 
+## 🌐 Live Demo
+👉 [Try it here](https://huggingface.co/spaces/Swarnimm22HF/ai-code-review-assistant)
+
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0-orange)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-green)
