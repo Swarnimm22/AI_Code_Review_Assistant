@@ -8,6 +8,7 @@ FINETUNED_MODEL = "Swarnimm22HF/ai-code-review-tinyllama"
 model = None
 tokenizer = None
 
+
 def load_model():
     global model, tokenizer
 
@@ -18,7 +19,7 @@ def load_model():
     print("Loading base model...")
     base_model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
-        torch_dtype=torch.float32,   # float32 for CPU on Mac
+        torch_dtype=torch.float32,
         low_cpu_mem_usage=True
     )
 
@@ -26,7 +27,7 @@ def load_model():
     model = PeftModel.from_pretrained(
         base_model,
         FINETUNED_MODEL,
-        device_map=None              # disable accelerate device mapping entirely
+        device_map=None
     )
     model.eval()
 
@@ -35,8 +36,6 @@ def load_model():
 
 
 def generate_review(code: str, max_new_tokens: int = 300) -> str:
-    global model, tokenizer
-
     if model is None or tokenizer is None:
         raise RuntimeError("Model not loaded. Call load_model() first.")
 
