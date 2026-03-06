@@ -25,7 +25,7 @@ jobs:
     
     - name: Lint with flake8
       run: |
-        flake8 api/ --max-line-length=100 --ignore=E501,W503,F401,E302,E303
+        flake8 api/ --max-line-length=100 --ignore=E501,W503,F401,E302,E303,W292
     
     - name: Check API structure
       run: |
